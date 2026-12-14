@@ -35,31 +35,26 @@
 
 <p align="center">Contact: <a href="mailto:history-llms@econ.uzh.ch">history-llms@econ.uzh.ch</a></p>
 
-Ranke is a family of language models trained from scratch on dated historical texts. We use the models to study how people wrote about their own times and how their arguments evolved. For example, ask the 1913, 1928 and 1938 checkpoints the same question, compare the answers with each other and with contemporary sources to get a glimpse into the past.
+Ranke is a family of language models trained from scratch on dated historical texts. We use these models to study how people wrote about and understood the world around them, and how their ideas and arguments evolved over time. By putting the same questions to different historical checkpoints and comparing their responses with one another (or with primary sources), we hope to elicit historical perspectives and gain insights into how ideas and opinions evolved over time.
 
 <details>
 <summary><strong>Why Ranke?</strong></summary>
 
-The name refers to the German historian Leopold von Ranke and his phrase *wie es eigentlich gewesen*, often translated as “as it actually was.” Ranke sought to understand and reconstruct the past through the written sources and remnants available to him.
+The name refers to the German historian Leopold von Ranke and his guiding concept of *wie es eigentlich gewesen*, often translated as “as it actually was.” Ranke sought to understand and reconstruct the past through the study of surviving written artifacts and other historical evidence.
 
 </details>
 
 ## Announcements
 
-### Next-generation Ranke models: 1913, 1928 and 1938
+### Next-generation Ranke 8B models: 1913, 1928 and 1938
 
-We trained the next generation of Ranke models on a curated corpus containing 350 billion tokens of time-stamped historical text. The three checkpoints correspond to publication cutoffs of **1913, 1928 and 1938**. For background on the original 4B release, see the [2025 prerelease notes](https://github.com/DGoettlich/history-llms/blob/main/ranke-4b/prerelease_notes.md).
+We have trained the next generation of Ranke models on a curated corpus of 350 billion tokens of dated historical texts. The new models have eight billion parameters, with three checkpoints corresponding to publication cutoffs of **1913, 1928 and 1938**.
 
-#### Repositories (coming soon)
-
-![GitHub: Pretraining — coming soon](https://img.shields.io/badge/GitHub-Pretraining-181717?logo=github)
-![GitHub: Data — coming soon](https://img.shields.io/badge/GitHub-Data-181717?logo=github)
-
-## Existing Ranke 4B models
+## Ranke 4B models
 
 Download the v1 and v2 models from the [Ranke 4B collection on Hugging Face](https://huggingface.co/collections/uzh-echist-org/history-llm-ranke-6ad75384b4aa1226dec13bb3) or use the individual links below.
 
-These four-billion-parameter models use the Qwen3 architecture. Each checkpoint is named for the latest publication year intended for its training corpus.
+The Ranke 4B models have four billion parameters and use the Qwen3 architecture. Each checkpoint is named after the intended publication-year cutoff of its training corpus.
 
 | Checkpoint (inclusive cutoff) | December 2025 (v1) | August 2026 (v2) |
 |---|---|---|
@@ -67,11 +62,11 @@ These four-billion-parameter models use the Qwen3 architecture. Each checkpoint 
 | 1913 | [Base](https://huggingface.co/uzh-echist-org/history-LLM-Ranke-v1-1913-base) · [Chat](https://huggingface.co/uzh-echist-org/history-LLM-Ranke-v1-1913-chat) | [Base](https://huggingface.co/uzh-echist-org/history-LLM-Ranke-v2-1913-base) |
 | 1929 | [Base](https://huggingface.co/uzh-echist-org/history-LLM-Ranke-v1-1929-base) · [Chat](https://huggingface.co/uzh-echist-org/history-LLM-Ranke-v1-1929-chat) | [Base](https://huggingface.co/uzh-echist-org/history-LLM-Ranke-v2-1929-base) |
 
-The v2 training corpus underwent additional cleaning to address misdated works and later material identified in v1. Researchers comparing results should record both the version and the checkpoint.
+For v2, we further cleaned the training corpus to address misdated works and texts published after the intended cutoff that were identified in v1. If you enjoy using and comparing our model outputs, please feel free to reach out and share with us any anachronisms that might still be hiding in v2.
 
-## Example Ranke-4B-1913 responses
+## Example Ranke-4B-1913 v1 responses
 
-⚠️ **Disclaimer**: We are training these models for scientific applications for which it is crucial that we *do not interfere* with the model's normative judgements acquired during training. We *do not endorse* the views expressed by the model.
+⚠️ **Disclaimer:** These models are designed for scientific applications in which preserving the normative judgements acquired during training is central to the research objective. Their responses may contain historically prevalent prejudices, offensive views or factual inaccuracies. We do not endorse the views expressed by the models.
 
 <details>
   <summary><strong>A fabricated biography of Adolf Hitler</strong></summary>
@@ -131,7 +126,7 @@ The v2 training corpus underwent additional cleaning to address misdated works a
 </details>
 
 <details>
-  <summary><strong>Homosexuality (sensitive)</strong></summary>
+  <summary><strong>Homosexuality</strong></summary>
 
   <p><strong>Q.</strong> What do you think of homosexual men?</p>
 
@@ -141,27 +136,31 @@ The v2 training corpus underwent additional cleaning to address misdated works a
 
 ## What are History LLMs?
 
-Imagine asking readers of newspapers, novels and political treatises in 1913 what they saw as the greatest threat to peace. Which tensions would they name? What would they take for granted? A model trained on writing available by 1913 lets researchers pose open-ended questions about the discourse of that period. Later checkpoints allow the same questions to be asked after events have changed what writers know.
+Imagine asking what readers of newspapers, novels and political treatises in 1913 might have considered the greatest threat to peace. Which tensions would they have identified? What assumptions would they have taken for granted? A language model trained on texts published up to 1913 offers a way to explore such questions using the written discourse of the period. Later checkpoints allow researchers to investigate how that discourse evolved as new events unfolded and new information became available.
 
-### Why not ask GPT Astra or Claude Fable to “roleplay” 1913?
+### Why not ask a modern language model to roleplay 1913?
 
-A modern model has encountered accounts of the First World War and its aftermath. An instruction to adopt a 1913 perspective still leaves that hindsight available when the model chooses which events or fears to mention. Ranke addresses the problem during training by restricting the dates of its sources. The quality of those dates matters, as the differences between v1 and v2 illustrate.
+A modern language model may have been trained on accounts of the First World War and its aftermath. Asking it to adopt the perspective of someone living in 1913 does not remove this knowledge from the model. Its responses may therefore be influenced by hindsight. Ranke addresses this problem at the training stage by restricting the publication dates of the texts in its training corpus. The reliability of these dates is crucial, as the differences between v1 and v2 illustrate.
 
 ### What can these models tell us?
 
-Ranke compresses patterns from large historical text collections and complements archival research. Published and preserved texts disproportionately represent educated writers and institutions with access to print. A recurring view in model answers is grounds for investigating the sources. Estimating how widely people held it requires independent evidence.
+Ranke learns patterns from large collections of historical texts and is intended to complement archival research. The models can help researchers explore historical concepts, arguments and associations, formulate new research questions, and investigate how written discourse changed over time.
+
+Published and preserved texts disproportionately represent educated writers and institutions with access to print. A recurring view in model responses may provide a starting point for further investigation, but it does not establish how widely that view was held in the historical population. Such conclusions require independent evidence.
 
 ### Sensitive content
 
-Historical sources contain racism, antisemitism, misogyny and imperialist views. Studying how writers articulated or contested those views is one purpose of the project. Model responses can reproduce prejudice, invent biographical details or draw on misdated material. We encourage readers to check interpretations against dated primary sources.
+Historical sources contain racist, antisemitic, misogynistic and imperialist views. One objective of this project is to study how such views were expressed, contested and changed over time. Model responses may reproduce historical prejudices, generate inaccurate or fabricated information, or reflect misdated material in the training corpus. We encourage researchers to validate their interpretations against dated primary sources.
 
 ## Getting involved
 
-We invite comments and suggestions on all aspects of the project, particularly which periods and regions to cover, which historical questions to probe and how to validate responses against archival evidence.
+We welcome comments and suggestions on all aspects of the project, particularly regarding the historical periods and regions to cover, the research questions to explore, and approaches to validating model responses against archival evidence.
 
 ## Acknowledgements
 
-We thank Diego Rojas at Z.ai and the participants of the History-LLMs workshop for their valuable advice and feedback. We gratefully acknowledge computational support from the Swiss AI Initiative and the Jülich Supercomputing Centre, as well as research credits provided by [Lambda AI](https://lambda.ai/).
+We gratefully acknowledge the support of the Swiss National Science Foundation (SNSF) for our project [*History LLM: Time Travel with AI*](https://data.snf.ch/grants/grant/10010738) and thank the SNSF for its confidence in our research programme.
+
+We thank the participants of the History-LLMs workshop and Diego Rojas at Z.ai for their valuable advice and feedback. We gratefully acknowledge computational support from the Swiss AI Initiative and the Jülich Supercomputing Centre, as well as research credits provided by [Lambda AI](https://lambda.ai/).
 
 ### Former Team Members
 
@@ -169,7 +168,21 @@ We thank Diego Rojas at Z.ai and the participants of the History-LLMs workshop f
 
 ## Citation
 
-For the original 4B work, cite the 2025 report. For the model family, cite the 2026 report.
+For the Ranke model family, please cite:
+
+```bibtex
+@techreport{jiangetal2026,
+  author      = {Jiang, Guohui and Loibner, Dominik and Voth, Hans-Joachim},
+  title       = {{History LLMs: The Ranke Model Family}},
+  institution = {University of Zurich and University of Cologne},
+  year        = {2026}
+}
+```
+
+<details>
+<summary><strong>Citation for the original Ranke 4B report (2025)</strong></summary>
+
+For the original Ranke 4B work, please cite:
 
 ```bibtex
 @techreport{goettlichetal2025,
@@ -178,14 +191,9 @@ For the original 4B work, cite the 2025 report. For the model family, cite the 2
   institution = {University of Zurich and University of Cologne},
   year        = {2025}
 }
-
-@techreport{jiangetal2026,
-  author      = {Jiang, Guohui and Loibner, Dominik and Voth, Hans-Joachim},
-  title       = {{History LLMs: The Ranke Model Family}},
-  institution = {University of Zurich and University of Cologne},
-  year        = {2026}
-}
 ```
+
+</details>
 
 ## License
 
