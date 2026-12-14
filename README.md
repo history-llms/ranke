@@ -160,7 +160,7 @@ We welcome comments and suggestions on all aspects of the project, particularly 
 
 We gratefully acknowledge the support of the Swiss National Science Foundation (SNSF) for our project [*History LLM: Time Travel with AI*](https://data.snf.ch/grants/grant/10010738) and thank the SNSF for its confidence in our research programme.
 
-We thank the participants of the History-LLMs workshop and Diego Rojas at Z.ai for their valuable advice and feedback. We gratefully acknowledge computational support from the Swiss AI Initiative and the Jülich Supercomputing Centre, as well as research credits provided by [Lambda AI](https://lambda.ai/).
+We thank the participants of the History-LLMs workshop and Diego Rojas at Z.ai for their advice and feedback. We also thank the Swiss AI Initiative and the Jülich Supercomputing Centre for generous computational support, and [Lambda AI](https://lambda.ai/) for research credits.
 
 ### Former Team Members
 
