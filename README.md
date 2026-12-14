@@ -197,4 +197,6 @@ For the original Ranke 4B work, please cite:
 
 ## License
 
-The Ranke weights and original project text are licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). The university logos remain subject to their respective owners’ rights.
+This is the first public release of the Ranke 4B v1 and v2 weights. The weights are licensed under [Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/). You may share and adapt them for noncommercial purposes with attribution.
+
+The original project text is licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). Third-party components retain their original licences. The university logos remain subject to their respective owners’ rights.
