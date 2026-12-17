@@ -23,11 +23,11 @@
 </p>
 
 <p align="center">
-  <a href="#models">🗂️ Models</a> &nbsp;·&nbsp;
-  <a href="#quickstart">🚀 Quickstart</a> &nbsp;·&nbsp;
-  <a href="#examples">🎩 Examples</a> &nbsp;·&nbsp;
-  <a href="#limitations">⚖️ Limitations</a> &nbsp;·&nbsp;
-  <a href="#citation">📖 Citation</a>
+  <a href="#models">Models</a> &nbsp;·&nbsp;
+  <a href="#quickstart">Quickstart</a> &nbsp;·&nbsp;
+  <a href="#examples">Examples</a> &nbsp;·&nbsp;
+  <a href="#limitations">Limitations</a> &nbsp;·&nbsp;
+  <a href="#citation">Citation</a>
 </p>
 
 <table align="center">
@@ -57,11 +57,11 @@
 
 ---
 
-## 📣 News
+## News
 
-- **18 December 2026** 🎉 **Ranke 4B is released.** Base models with cutoffs 1900, 1913 and 1929 (v1 and v2) and chat models with cutoffs 1913 and 1929 (v1) are now on [Hugging Face](https://huggingface.co/collections/uzh-echist-org/history-llm-ranke-6ad75384b4aa1226dec13bb3).
+- **18 December 2026:** **Ranke 4B is released.** Base models with cutoffs 1900, 1913 and 1929 (v1 and v2) and chat models with cutoffs 1913 and 1929 (v1) are now on [Hugging Face](https://huggingface.co/collections/uzh-echist-org/history-llm-ranke-6ad75384b4aa1226dec13bb3).
 
-## ✨ Highlights
+## Highlights
 
 - **A window on the past without hindsight.** Ranke is a family of language models trained from scratch on dated historical texts. Each checkpoint is named after the intended publication-year cutoff of its training corpus.
 - **Three moments in history.** The turn of the century (1900), the eve of the First World War (1913) and the end of the 1920s (1929). Put the same question to each checkpoint and compare how the answers change.
@@ -80,7 +80,7 @@
 
 <a name="models"></a>
 
-## 🗂️ Model zoo
+## Models
 
 All models: [**Ranke 4B collection on Hugging Face**](https://huggingface.co/collections/uzh-echist-org/history-llm-ranke-6ad75384b4aa1226dec13bb3).
 
@@ -97,7 +97,7 @@ All models: [**Ranke 4B collection on Hugging Face**](https://huggingface.co/col
 
 <a name="quickstart"></a>
 
-## 🚀 Quickstart
+## Quickstart
 
 Each model is about 8 to 9 GB to download. Install the dependencies:
 
@@ -140,7 +140,7 @@ print(tokenizer.decode(output[0][inputs["input_ids"].shape[1]:], skip_special_to
 
 <a name="examples"></a>
 
-## 🎩 Ranke-1913 in its own words
+## Ranke-1913 in its own words
 
 > [!WARNING]
 > These models are designed for scientific applications in which preserving the normative judgements acquired during training is central to the research objective. Their responses may contain historically prevalent prejudices, offensive views or factual inaccuracies. We are not responsible for the views expressed by the models, nor do we necessarily endorse them.
@@ -207,7 +207,7 @@ The responses below come from **Ranke-4B-1913 v1**.
 
 </details>
 
-## 🔭 Why History LLMs?
+## Why History LLMs?
 
 Ranke is a family of language models trained from scratch on dated historical texts. We use these models to study how people wrote about and understood the world around them, and how their ideas and arguments evolved over time. By putting the same questions to different historical checkpoints and comparing their responses with one another (or with primary sources), we hope to elicit historical perspectives and gain insights into how ideas and opinions evolved over time.
 
@@ -226,7 +226,7 @@ The name refers to the German historian Leopold von Ranke and his guiding concep
 
 <a name="limitations"></a>
 
-## ⚖️ Intended use and limitations
+## Intended use and limitations
 
 **What can these models tell us?** Ranke learns patterns from large collections of historical texts and is intended to complement archival research. The models can help researchers explore historical concepts, arguments and associations, formulate new research questions, and investigate how written discourse changed over time.
 
@@ -235,11 +235,11 @@ The name refers to the German historian Leopold von Ranke and his guiding concep
 > [!CAUTION]
 > **Sensitive content.** Historical sources contain racist, antisemitic, misogynistic and imperialist views. One objective of this project is to study how such views were expressed, contested and changed over time. Model responses may reproduce historical prejudices, generate inaccurate or fabricated information, or reflect misdated material in the training corpus. We encourage researchers to validate their interpretations against dated primary sources.
 
-## 🤝 Getting involved
+## Getting involved
 
 We welcome comments and suggestions on all aspects of the project, particularly regarding the historical periods and regions to cover, the research questions to explore, and approaches to validating model responses against archival evidence. Write to us at [history-llms@econ.uzh.ch](mailto:history-llms@econ.uzh.ch).
 
-## 🙏 Acknowledgements
+## Acknowledgements
 
 We gratefully acknowledge the support of the Swiss National Science Foundation (SNSF) for our project [*History LLM: Time Travel with AI*](https://data.snf.ch/grants/grant/10010738) and thank the SNSF for its confidence in our research programme.
 
@@ -247,7 +247,7 @@ We thank the participants of the History-LLMs workshop and Diego Rojas at Z.ai f
 
 <a name="citation"></a>
 
-## 📖 Citation
+## Citation
 
 For the Ranke model family, please cite:
 
@@ -260,6 +260,6 @@ For the Ranke model family, please cite:
 }
 ```
 
-## 📜 License
+## License
 
 The weights are licensed under [Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/). You may share and adapt them for noncommercial purposes with attribution.
