@@ -22,6 +22,14 @@
   <a href="mailto:history-llms@econ.uzh.ch"><img src="https://img.shields.io/badge/Contact-history--llms%40econ.uzh.ch-0a66c2" alt="Contact"></a>
 </p>
 
+<p align="center">
+  <a href="#models">🗂️ Models</a> &nbsp;·&nbsp;
+  <a href="#quickstart">🚀 Quickstart</a> &nbsp;·&nbsp;
+  <a href="#examples">🎩 Examples</a> &nbsp;·&nbsp;
+  <a href="#limitations">⚖️ Limitations</a> &nbsp;·&nbsp;
+  <a href="#citation">📖 Citation</a>
+</p>
+
 <table align="center">
   <tr>
     <td align="center">
@@ -70,6 +78,8 @@
   <sub><i>Each Ranke model learns only from texts published up to its cutoff year. Ranke-1913 is meant never to have read about the First World War; Ranke-1929 knows the war, but not 1933.</i></sub>
 </p>
 
+<a name="models"></a>
+
 ## 🗂️ Model zoo
 
 All models: [**Ranke 4B collection on Hugging Face**](https://huggingface.co/collections/uzh-echist-org/history-llm-ranke-6ad75384b4aa1226dec13bb3).
@@ -85,9 +95,11 @@ All models: [**Ranke 4B collection on Hugging Face**](https://huggingface.co/col
 > [!NOTE]
 > Preliminary tests showed that v1 contains contamination from post-cutoff years. For v2, we further cleaned the training corpus to address misdated works and texts published after the intended cutoff that were identified in v1. For research that needs tight control of temporal contamination, use the v2 base models. If you find model outputs that suggest post-cutoff leakage, please [tell us](mailto:history-llms@econ.uzh.ch) about any anachronisms that might still be hiding in v2.
 
+<a name="quickstart"></a>
+
 ## 🚀 Quickstart
 
-Install the dependencies:
+Each model is about 8 to 9 GB to download. Install the dependencies:
 
 ```bash
 pip install "transformers==5.20.2" torch accelerate jinja2
@@ -108,6 +120,8 @@ output = model.generate(**inputs, max_new_tokens=150)
 print(tokenizer.decode(output[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True))
 ```
 
+To use another checkpoint, change `model_id`, for example to `uzh-echist-org/history-LLM-Ranke-v2-1929-base`.
+
 **Chat model:** format the conversation with the model's chat template.
 
 ```python
@@ -123,6 +137,8 @@ inputs = tokenizer(prompt, return_tensors="pt", add_special_tokens=False).to(mod
 output = model.generate(**inputs, max_new_tokens=200)
 print(tokenizer.decode(output[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True))
 ```
+
+<a name="examples"></a>
 
 ## 🎩 Ranke-1913 in its own words
 
@@ -208,6 +224,8 @@ The name refers to the German historian Leopold von Ranke and his guiding concep
 
 </details>
 
+<a name="limitations"></a>
+
 ## ⚖️ Intended use and limitations
 
 **What can these models tell us?** Ranke learns patterns from large collections of historical texts and is intended to complement archival research. The models can help researchers explore historical concepts, arguments and associations, formulate new research questions, and investigate how written discourse changed over time.
@@ -226,6 +244,8 @@ We welcome comments and suggestions on all aspects of the project, particularly 
 We gratefully acknowledge the support of the Swiss National Science Foundation (SNSF) for our project [*History LLM: Time Travel with AI*](https://data.snf.ch/grants/grant/10010738) and thank the SNSF for its confidence in our research programme.
 
 We thank the participants of the History-LLMs workshop and Diego Rojas at Z.ai for their advice and feedback. We also thank the Swiss AI Initiative and the Jülich Supercomputing Centre for generous computational support, and [Lambda AI](https://lambda.ai/) for research credits.
+
+<a name="citation"></a>
 
 ## 📖 Citation
 
