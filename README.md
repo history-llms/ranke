@@ -162,10 +162,6 @@ We gratefully acknowledge the support of the Swiss National Science Foundation (
 
 We thank the participants of the History-LLMs workshop and Diego Rojas at Z.ai for their advice and feedback. We also thank the Swiss AI Initiative and the Jülich Supercomputing Centre for generous computational support, and [Lambda AI](https://lambda.ai/) for research credits.
 
-### Former Team Members
-
-**Daniel Göttlich**, now at ETH Zurich.
-
 ## Citation
 
 For the Ranke model family, please cite:
