@@ -1,7 +1,10 @@
 # History LLMs: The Ranke Model Family
 
 <p align="center">
-  <img src="assets/logos/history-llms.png" alt="History LLMs" width="180">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logos/history-llms-white.png">
+    <img src="assets/logos/history-llms.png" alt="History LLMs" width="180">
+  </picture>
 </p>
 
 <p align="center">
