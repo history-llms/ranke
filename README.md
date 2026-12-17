@@ -1,17 +1,28 @@
 # History LLMs: The Ranke Model Family
 
 <p align="center">
+  <img src="assets/logos/history-llms.png" alt="History LLMs" width="180">
+</p>
+
+<p align="center">
   <a href="https://www.uzh.ch/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/logos/uzh-logo-white.png">
-      <img src="assets/logos/uzh-logo.png" alt="University of Zurich" width="220" align="middle">
+      <img src="assets/logos/uzh-logo.png" alt="University of Zurich" width="190" align="middle">
     </picture>
   </a>
-  &nbsp;&nbsp;&nbsp;
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   <a href="https://www.uni-koeln.de/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/logos/university-of-cologne-logo-white.png">
-      <img src="assets/logos/university-of-cologne-logo.png" alt="University of Cologne" width="220" align="middle">
+      <img src="assets/logos/university-of-cologne-logo.png" alt="University of Cologne" width="190" align="middle">
+    </picture>
+  </a>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://data.snf.ch/grants/grant/10010738">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/logos/snsf-en-dark.png">
+      <img src="assets/logos/snsf-en.png" alt="Funded by the Swiss National Science Foundation" width="190" align="middle">
     </picture>
   </a>
 </p>
