@@ -45,11 +45,7 @@ The name refers to the German historian Leopold von Ranke and his guiding concep
 
 ## Announcements
 
-### Next-generation Ranke 8B models: 1913, 1928 and 1938
-
-We have trained the next generation of Ranke models on a curated corpus of 350 billion tokens of dated historical texts. The new models have eight billion parameters, with three checkpoints corresponding to publication cutoffs of **1913, 1928 and 1938**.
-
-## Ranke 4B models
+## 18-12-2026: Ranke 4B models released
 
 Download the v1 and v2 models from the [Ranke 4B collection on Hugging Face](https://huggingface.co/collections/uzh-echist-org/history-llm-ranke-6ad75384b4aa1226dec13bb3) or use the individual links below.
 
@@ -61,7 +57,7 @@ The Ranke 4B models have four billion parameters and use the Qwen3 architecture.
 | 1913 | [Base](https://huggingface.co/uzh-echist-org/history-LLM-Ranke-v1-1913-base) · [Chat](https://huggingface.co/uzh-echist-org/history-LLM-Ranke-v1-1913-chat) | [Base](https://huggingface.co/uzh-echist-org/history-LLM-Ranke-v2-1913-base) |
 | 1929 | [Base](https://huggingface.co/uzh-echist-org/history-LLM-Ranke-v1-1929-base) · [Chat](https://huggingface.co/uzh-echist-org/history-LLM-Ranke-v1-1929-chat) | [Base](https://huggingface.co/uzh-echist-org/history-LLM-Ranke-v2-1929-base) |
 
-For v2, we further cleaned the training corpus to address misdated works and texts published after the intended cutoff that were identified in v1. If you enjoy using and comparing our model outputs, please feel free to reach out and share with us any anachronisms that might still be hiding in v2.
+We trained Ranke v1 in December 2025 to February 2026. Preliminary tests showed that it contained contamination from post-cutoff years. For v2, we further cleaned the training corpus to address misdated works and texts published after the intended cutoff that were identified in v1. If you find any evidence of model outputs suggesting post-cutoff information leakage,  reach out and share with us any anachronisms that might still be hiding in v2.
 
 ## Example Ranke-4B-1913 v1 responses
 
@@ -171,20 +167,6 @@ For the Ranke model family, please cite:
   title       = {{History LLMs: The Ranke Model Family}},
   institution = {University of Zurich and University of Cologne},
   year        = {2026}
-}
-```
-
-<details>
-<summary><strong>Citation for the original Ranke 4B report (2025)</strong></summary>
-
-For the original Ranke 4B work, please cite:
-
-```bibtex
-@techreport{goettlichetal2025,
-  author      = {Göttlich, Daniel and Jiang, Guohui and Loibner, Dominik and Voth, Hans-Joachim},
-  title       = {{History LLMs: Ranke 4B}},
-  institution = {University of Zurich and University of Cologne},
-  year        = {2025}
 }
 ```
 
