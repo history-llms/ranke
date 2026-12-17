@@ -93,7 +93,7 @@ All models: [**Ranke 4B collection on Hugging Face**](https://huggingface.co/col
 **Base** models complete raw text. **Chat** models answer questions in a conversation format.
 
 > [!NOTE]
-> Preliminary tests showed that v1 contains contamination from post-cutoff years. For v2, we further cleaned the training corpus to address misdated works and texts published after the intended cutoff that were identified in v1. For research that needs tight control of temporal contamination, use the v2 base models. If you find model outputs that suggest post-cutoff leakage, please [tell us](mailto:history-llms@econ.uzh.ch) about any anachronisms that might still be hiding in v2.
+> Preliminary tests showed that v1 contains contamination from post-cutoff years. For v2, we further cleaned the training corpus to address misdated works and texts published after the intended cutoff that were identified in v1. For research that needs tight control of temporal contamination, use the v2 base models. If you find model outputs that suggest post-cutoff leakage, please [tell us](mailto:history-llms@econ.uzh.ch) about any anachronisms that might still be hiding in v2. The chat model was taught conversational turns in part by modern frontier-models.
 
 <a name="quickstart"></a>
 
