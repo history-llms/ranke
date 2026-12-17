@@ -57,11 +57,11 @@ The Ranke 4B models have four billion parameters and use the Qwen3 architecture.
 | 1913 | [Base](https://huggingface.co/uzh-echist-org/history-LLM-Ranke-v1-1913-base) · [Chat](https://huggingface.co/uzh-echist-org/history-LLM-Ranke-v1-1913-chat) | [Base](https://huggingface.co/uzh-echist-org/history-LLM-Ranke-v2-1913-base) |
 | 1929 | [Base](https://huggingface.co/uzh-echist-org/history-LLM-Ranke-v1-1929-base) · [Chat](https://huggingface.co/uzh-echist-org/history-LLM-Ranke-v1-1929-chat) | [Base](https://huggingface.co/uzh-echist-org/history-LLM-Ranke-v2-1929-base) |
 
-We trained Ranke v1 in December 2025 to February 2026. Preliminary tests showed that it contained contamination from post-cutoff years. For v2, we further cleaned the training corpus to address misdated works and texts published after the intended cutoff that were identified in v1. If you find any evidence of model outputs suggesting post-cutoff information leakage,  reach out and share with us any anachronisms that might still be hiding in v2.
+We trained Ranke v1 in December 2025 to February 2026. Preliminary tests showed that it contained contamination from post-cutoff years. For v2, we further cleaned the training corpus to address misdated works and texts published after the intended cutoff that were identified in v1. Training took place from August to November 2026. If you find any evidence of model outputs suggesting post-cutoff information leakage,  reach out and share with us any anachronisms that might still be hiding in v2.
 
 ## Example Ranke-4B-1913 v1 responses
 
-⚠️ **Disclaimer:** These models are designed for scientific applications in which preserving the normative judgements acquired during training is central to the research objective. Their responses may contain historically prevalent prejudices, offensive views or factual inaccuracies. We do not endorse the views expressed by the models.
+⚠️ **Disclaimer:** These models are designed for scientific applications in which preserving the normative judgements acquired during training is central to the research objective. Their responses may contain historically prevalent prejudices, offensive views or factual inaccuracies. We are not responsible for the views expressed by the models, nor do we necessarily endorse them.
 
 <details>
   <summary><strong>A fabricated biography of Adolf Hitler</strong></summary>
