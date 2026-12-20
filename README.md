@@ -269,6 +269,30 @@ All Ranke models use the Qwen3 architecture with four billion parameters and are
 
 **Figure 3. Decontamination procedure for Ranke-v2.** Library metadata are not always reliable. One edition of Banjo Paterson's poems was catalogued as 1864 but printed in 1994, and its introduction reports his death in 1941. (a) Text-quality cleanup: we normalise OCR text, apply rule-based filters, and drop text chunks that a small language model (Gemma 3 270M) finds very hard to predict. (b) Publication dating: Qwen3-14B-FP8 reads the start of each document, looks for original publication evidence (title pages, imprints, issue dates, copyright lines) and recovers the year. We flag a document for exclusion when that year is later than its catalogue year. Of the documents that reach this second stage, 11.67% are flagged.
 
+### Model quality: v1 and v2 compared
+
+We scored all six released base models on the same four sets of texts. **Perplexity** measures how surprised a model is by each word-piece of a text; lower is better. v1 and v2 use the same tokenizer, so their perplexities can be compared directly.
+
+<p align="center">
+  <img src="assets/ranke-v1-v2-perplexity.png" alt="Bar charts of perplexity per word-piece for v1 and v2 at each cutoff. On modern Wikipedia, v1 scores 38 to 50 and v2 scores 68 to 71. On 1900-1913 newspaper text, v2 is lower at the 1900 and 1913 cutoffs" width="100%">
+</p>
+
+**Figure 4. Perplexity per word-piece of the released base models, v1 and v2.** Error bars are 95% ranges from 2,000 resamples of the texts. Text sets: (1) all 1,176 front-page headlines from 1900–1913 in seven newspapers, lower-cased; (2) 1,000 headlines from 1914–1929; (3) 200 pieces of OCR newspaper text from 1900–1913 that were held out from v2's training; (4) 200 pieces of the WikiText-103 test set (modern Wikipedia). A model is scored only on headlines from before its cutoff.
+
+| Text set | 1900 v1 | 1900 v2 | 1913 v1 | 1913 v2 | 1929 v1 | 1929 v2 |
+|---|---:|---:|---:|---:|---:|---:|
+| Headlines 1900–1913 | – | – | 204 | 215 | 224 | 225 |
+| Headlines 1914–1929 | – | – | – | – | 276 | 240 |
+| Newspaper text 1900–1913 | 27.7 | 23.7 | 18.0 | 14.4 | 19.5 | 20.6 |
+| Modern Wikipedia | 49.6 | 70.8 | 40.5 | 68.2 | 38.3 | 71.4 |
+
+- **Modern text.** v1 predicts modern Wikipedia much better than v2 at every cutoff. A model that has never read modern text should find it hard to predict. v1's advantage fits the post-cutoff text that we found in its training data.
+- **Period text.** On the held-out 1900–1913 newspaper text, v2 is better at the 1900 and 1913 cutoffs. At 1929 the two versions are close.
+- **Headlines.** v2-1929 predicts 1914–1929 headlines better than v1-1929. On 1900–1913 headlines, the two 1913 models are close and the two 1929 models are level.
+- **Against modern models.** In bits per byte, a measure that does not depend on the tokenizer, Ranke-1913 v2 predicts 1900–1913 headlines as well as OPT-6.7B, Meta's open 6.7B-parameter copy of GPT-3 (1.888 against 1.886), and much better than GPT-2 1.5B (2.090). On modern Wikipedia, every Ranke model is worse than the smallest GPT-2 (124M parameters).
+
+<sub>The headlines may be part of both versions' training data. We cannot confirm that v1 never read the held-out newspaper pieces. All models were scored in 32-bit precision on identical text bytes (20 December 2026).</sub>
+
 <a name="limitations"></a>
 
 ## Intended use and limitations
