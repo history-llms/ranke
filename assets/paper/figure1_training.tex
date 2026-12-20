@@ -1,0 +1,33 @@
+% Figure 1 of "Ranke: A Family of History Large Language Models" (Voth and Jiang, 20 December 2026).
+% TikZ code and layout copied from ranke_model_release_v01.tex (sub-captions bottom-aligned); caption text is in the README.
+% Build: pdflatex figure1_training.tex && pdftoppm -png -r 220 -singlefile figure1_training.pdf figure1_training
+\documentclass[11pt,border=10pt]{standalone}
+\usepackage{times}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\begin{document}
+\begin{minipage}{16cm}
+\centering
+\begin{minipage}[b]{.29\linewidth}
+    \centering
+    \begin{tikzpicture}[
+        box/.style={draw,rounded corners,text width=2.8cm,align=center,
+                    minimum height=1.05cm,font=\small},
+        arrow/.style={-{Stealth},thick}]
+        \node[box,fill=blue!8] (a) {1900\\Base training\\86.3B tokens};
+        \node[box,fill=yellow!15,below=.35cm of a] (b) {1913\\Continuation\\+28.5B tokens};
+        \node[box,fill=green!10,below=.35cm of b] (c) {1929\\Continuation\\+18.1B tokens};
+        \draw[arrow] (a)--(b);
+        \draw[arrow] (b)--(c);
+    \end{tikzpicture}\\[6pt]
+    {\small (a) Training Sequence}
+\end{minipage}\hfill
+\begin{minipage}[b]{.68\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{training_loss_v2_1929.png}\\[6pt]
+    {\small (b) Training Loss}
+\end{minipage}
+\end{minipage}
+\end{document}

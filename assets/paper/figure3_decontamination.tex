@@ -1,0 +1,37 @@
+% Figure 3 of "Ranke: A Family of History Large Language Models" (Voth and Jiang, 20 December 2026).
+% TikZ code copied from ranke_model_release_v01.tex; caption text is in the README.
+% Build: pdflatex figure3_decontamination.tex && pdftoppm -png -r 220 -singlefile figure3_decontamination.pdf figure3_decontamination
+\documentclass[11pt,border=10pt]{standalone}
+\usepackage{times}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\begin{document}
+\begin{minipage}{16cm}
+\centering
+\begin{tikzpicture}[
+    box/.style={draw,rounded corners,text width=3.55cm,align=center,
+                minimum height=1cm,font=\small,fill=blue!8},
+    arrow/.style={-{Stealth},thick}]
+    \node[box] (a) {Normalize text};
+    \node[box,right=.55cm of a] (b) {Apply heuristic filters};
+    \node[box,right=.55cm of b] (c) {Filter by perplexity};
+    \draw[arrow] (a)--(b);
+    \draw[arrow] (b)--(c);
+\end{tikzpicture}\\[6pt]
+{\small (a) Text-Quality Cleanup}
+
+\bigskip
+\begin{tikzpicture}[
+    box/.style={draw,rounded corners,text width=3.55cm,align=center,
+                minimum height=1cm,font=\small,fill=green!10},
+    arrow/.style={-{Stealth},thick}]
+    \node[box] (a) {Detect publication\\evidence};
+    \node[box,right=.55cm of a] (b) {Recover publication\\year};
+    \node[box,right=.55cm of b] (c) {Compare with\\metadata year};
+    \draw[arrow] (a)--(b);
+    \draw[arrow] (b)--(c);
+\end{tikzpicture}\\[6pt]
+{\small (b) Publication Dating: Qwen3-14B-FP8}
+\end{minipage}
+\end{document}

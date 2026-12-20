@@ -26,6 +26,7 @@
   <a href="#models">Models</a> &nbsp;·&nbsp;
   <a href="#quickstart">Quickstart</a> &nbsp;·&nbsp;
   <a href="#examples">Examples</a> &nbsp;·&nbsp;
+  <a href="#training">Training</a> &nbsp;·&nbsp;
   <a href="#limitations">Limitations</a> &nbsp;·&nbsp;
   <a href="#citation">Citation</a>
 </p>
@@ -33,16 +34,12 @@
 <table align="center">
   <tr>
     <td align="center">
-      <strong>Guohui Jiang</strong><br/>
-      <sub>University of Cologne</sub>
-    </td>
-    <td align="center">
-      <strong>Dominik Loibner</strong><br/>
-      <sub>University of Zurich</sub>
-    </td>
-    <td align="center">
       <strong>Hans-Joachim Voth</strong><br/>
       <sub>University of Zurich</sub>
+    </td>
+    <td align="center">
+      <strong>Guohui Jiang</strong><br/>
+      <sub>University of Cologne</sub>
     </td>
   </tr>
 </table>
@@ -65,7 +62,7 @@
 
 - **A window on the past without hindsight.** Ranke is a family of language models trained from scratch on dated historical texts. Each checkpoint is named after the intended publication-year cutoff of its training corpus.
 - **Three moments in history.** The turn of the century (1900), the eve of the First World War (1913) and the end of the 1920s (1929). Put the same question to each checkpoint and compare how the answers change.
-- **Two generations.** v1 (trained December 2025 to February 2026) contains contamination from post-cutoff years. v2 (trained August to November 2026) uses a corpus cleaned of misdated works and post-cutoff texts.
+- **Two generations.** v1 (trained December 2025) contains contamination from post-cutoff years. v2 (trained August 2026) uses a corpus cleaned of misdated works and post-cutoff texts.
 - **Ready to use.** Four billion parameters, Qwen3 architecture, loads with 🤗 Transformers.
 - **Open weights for research** under CC BY-NC 4.0.
 
@@ -224,6 +221,48 @@ The name refers to the German historian Leopold von Ranke and his guiding concep
 
 </details>
 
+<a name="training"></a>
+
+## How Ranke was trained
+
+All Ranke models use the Qwen3 architecture with four billion parameters and are trained from scratch, with randomly initialised weights. The figures below come from our paper.
+
+### v1 and v2 compared
+
+| | **v1** · December 2025 | **v2** · August 2026 |
+|---|---|---|
+| **1900 model** | about 60B tokens of pre-1900 text | 86.3B tokens of pre-1900 text |
+| **1913 model** | continues from the 1900 model: about 20B tokens of 1900–1913 text | continues from the 1900 model: 28.5B tokens of 1900–1913 text |
+| **1929 model** | continues from the 1900 model: about 20B tokens of 1900–1929 text | continues from the **1913** model: 18.1B tokens of 1914–1929 text |
+| **Publication dates** | catalogue (metadata) year of each document | catalogue year, plus a check of each document's own publication evidence; misdated texts removed (Figure 3) |
+| **Compute** | 128 GH200 GPUs, CSCS Alps | 64 GH200 GPUs, CSCS Alps; about 61 hours for all three stages |
+
+<sub>v1 figures come from the December 2025 release notes and are approximate. v2 figures come from the training logs of the August 2026 run.</sub>
+
+### Training
+
+<p align="center">
+  <img src="assets/paper/figure1_training.png" alt="Ranke-v2 training: the 1900 model is trained on 86.3B tokens, the 1913 model continues with 28.5B tokens, the 1929 model continues with 18.1B tokens; training loss falls from 12 to about 2.5 and jumps briefly at each switch to newer text" width="100%">
+</p>
+
+**Figure 1. Sequential training and training loss of Ranke-v2 (August 2026).** (a) The 1900 model is trained from scratch on texts published through 1899. The 1913 model continues from it on texts from 1900 through 1913, and the 1929 model continues from the 1913 model on texts from 1914 through 1929. (b) Training loss against the cumulative number of processed tokens, smoothed over 200 updates within each stage. The short jumps at about 86B and 115B tokens mark the switch to newer text. Losses on different texts are not a common test.
+
+### Training corpus
+
+<p align="center">
+  <img src="assets/paper/figure2_corpus.png" alt="Left: estimated tokens by publication year from 1300 to 1929, rising steeply after 1800 and peaking at about 2.2 billion tokens per year around 1905. Right: English share of the corpus is 64%, 68% and 71% at the 1900, 1913 and 1929 cutoffs" width="100%">
+</p>
+
+**Figure 2. Publication years and language composition of the Ranke-v2 training corpus.** (a) Estimated tokens by publication year, 1300–1929, in annual bins without smoothing (132.9B tokens in all). Dashed lines mark the three cutoffs. Most tokens come from the 19th and early 20th centuries. (b) Language shares at each cutoff, grouped by source rather than by language detection on each document. English is the largest identified language; German, French, Spanish and Italian make up a smaller but real share. Both panels are reconstructed estimates of the corpus, not exact counts of what the models read.
+
+### Cleaning and dating the corpus
+
+<p align="center">
+  <img src="assets/paper/figure3_decontamination.png" alt="Two rows of three steps. Text-quality cleanup: normalize text, apply heuristic filters, filter by perplexity. Publication dating with Qwen3-14B-FP8: detect publication evidence, recover publication year, compare with metadata year" width="100%">
+</p>
+
+**Figure 3. Decontamination procedure for Ranke-v2.** Library metadata are not always reliable. One edition of Banjo Paterson's poems was catalogued as 1864 but printed in 1994, and its introduction reports his death in 1941. (a) Text-quality cleanup: we normalise OCR text, apply rule-based filters, and drop text chunks that a small language model (Gemma 3 270M) finds very hard to predict. (b) Publication dating: Qwen3-14B-FP8 reads the start of each document, looks for original publication evidence (title pages, imprints, issue dates, copyright lines) and recovers the year. We flag a document for exclusion when that year is later than its catalogue year. Of the documents that reach this second stage, 11.67% are flagged.
+
 <a name="limitations"></a>
 
 ## Intended use and limitations
@@ -249,14 +288,21 @@ We thank the participants of the History-LLMs workshop and Diego Rojas at Z.ai f
 
 ## Citation
 
-For the Ranke model family, please cite:
+If you use the Ranke models, please cite our paper.
+
+**Suggested citation:**
+
+> Voth, Hans-Joachim, and Guohui Jiang. 2026. “Ranke: A Family of History Large Language Models.” Technical report, University of Zurich and University of Cologne, 20 December 2026. https://github.com/history-llms/ranke
 
 ```bibtex
-@techreport{jiangetal2026,
-  author      = {Jiang, Guohui and Loibner, Dominik and Voth, Hans-Joachim},
-  title       = {{History LLMs: The Ranke Model Family}},
+@techreport{voth2026ranke,
+  author      = {Voth, Hans-Joachim and Jiang, Guohui},
+  title       = {{Ranke: A Family of History Large Language Models}},
   institution = {University of Zurich and University of Cologne},
-  year        = {2026}
+  type        = {Technical report},
+  year        = {2026},
+  month       = dec,
+  url         = {https://github.com/history-llms/ranke}
 }
 ```
 
