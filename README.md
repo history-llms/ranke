@@ -85,11 +85,13 @@
 
 All models: [**Ranke 4B collection on Hugging Face**](https://huggingface.co/collections/uzh-echist-org/history-llm-ranke-6ad75384b4aa1226dec13bb3).
 
-| Cutoff (inclusive) | **v2** · August 2026 · cleaned corpus | **v1** · December 2025 · known contamination |
+| Cutoff | **v2** · August 2026 · cleaned corpus | **v1** · December 2025 · known contamination |
 |:---:|:---:|:---:|
 | **1900** | [🤗 Base](https://huggingface.co/uzh-echist-org/history-LLM-Ranke-v2-1900-base) | [🤗 Base](https://huggingface.co/uzh-echist-org/history-LLM-Ranke-v1-1900-base) |
 | **1913** | [🤗 Base](https://huggingface.co/uzh-echist-org/history-LLM-Ranke-v2-1913-base) | [🤗 Base](https://huggingface.co/uzh-echist-org/history-LLM-Ranke-v1-1913-base) · [💬 Chat](https://huggingface.co/uzh-echist-org/history-LLM-Ranke-v1-1913-chat) |
 | **1929** | [🤗 Base](https://huggingface.co/uzh-echist-org/history-LLM-Ranke-v2-1929-base) | [🤗 Base](https://huggingface.co/uzh-echist-org/history-LLM-Ranke-v1-1929-base) · [💬 Chat](https://huggingface.co/uzh-echist-org/history-LLM-Ranke-v1-1929-chat) |
+
+The 1900 models read texts published up to 1900, that is, through 1899. The 1913 and 1929 models include their named years.
 
 **Base** models complete raw text. **Chat** models answer questions in a conversation format.
 
