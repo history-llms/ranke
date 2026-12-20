@@ -16,7 +16,7 @@
 
 <p align="center">
   <a href="https://huggingface.co/collections/uzh-echist-org/history-llm-ranke-6ad75384b4aa1226dec13bb3"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Ranke%20models-ffd21e" alt="Hugging Face collection"></a>
-  <img src="https://img.shields.io/badge/Paper-coming%20soon-b31b1b" alt="Paper: coming soon">
+  <a href="assets/paper/ranke-paper.pdf"><img src="https://img.shields.io/badge/Paper-PDF-b31b1b" alt="Paper (PDF)"></a>
   <a href="https://creativecommons.org/licenses/by-nc/4.0/"><img src="https://img.shields.io/badge/Weights-CC%20BY--NC%204.0-lightgrey" alt="Licence: CC BY-NC 4.0"></a>
   <a href="https://data.snf.ch/grants/grant/10010738"><img src="https://img.shields.io/badge/Funded%20by-SNSF-e1001a" alt="Funded by the SNSF"></a>
   <a href="mailto:history-llms@econ.uzh.ch"><img src="https://img.shields.io/badge/Contact-history--llms%40econ.uzh.ch-0a66c2" alt="Contact"></a>
@@ -34,7 +34,11 @@
 <table align="center">
   <tr>
     <td align="center">
-      <strong>Hans-Joachim Voth</strong><br/>
+      <strong><a href="https://www.jvoth.com">Hans-Joachim Voth</a></strong><br/>
+      <sub>University of Zurich</sub>
+    </td>
+    <td align="center">
+      <strong>Dominik Loibner</strong><br/>
       <sub>University of Zurich</sub>
     </td>
     <td align="center">
@@ -56,7 +60,7 @@
 
 ## News
 
-- **18 December 2026:** **Ranke 4B is released.** Base models with cutoffs 1900, 1913 and 1929 (v1 and v2) and chat models with cutoffs 1913 and 1929 (v1) are now on [Hugging Face](https://huggingface.co/collections/uzh-echist-org/history-llm-ranke-6ad75384b4aa1226dec13bb3).
+- **21 December 2026:** **Ranke 4B is released.** Base models with cutoffs 1900, 1913 and 1929 (v1 and v2) and chat models with cutoffs 1913 and 1929 (v1) are now on [Hugging Face](https://huggingface.co/collections/uzh-echist-org/history-llm-ranke-6ad75384b4aa1226dec13bb3). Read the [paper (PDF)](assets/paper/ranke-paper.pdf).
 
 ## Highlights
 
@@ -225,7 +229,7 @@ The name refers to the German historian Leopold von Ranke and his guiding concep
 
 ## How Ranke was trained
 
-All Ranke models use the Qwen3 architecture with four billion parameters and are trained from scratch, with randomly initialised weights. The figures below come from our paper.
+All Ranke models use the Qwen3 architecture with four billion parameters and are trained from scratch, with randomly initialised weights. The figures below come from our [paper (PDF)](assets/paper/ranke-paper.pdf).
 
 ### v1 and v2 compared
 
@@ -288,15 +292,15 @@ We thank the participants of the History-LLMs workshop and Diego Rojas at Z.ai f
 
 ## Citation
 
-If you use the Ranke models, please cite our paper.
+If you use the Ranke models, please cite our [paper (PDF)](assets/paper/ranke-paper.pdf).
 
 **Suggested citation:**
 
-> Voth, Hans-Joachim, and Guohui Jiang. 2026. “Ranke: A Family of History Large Language Models.” Technical report, University of Zurich and University of Cologne, 20 December 2026. https://github.com/history-llms/ranke
+> Voth, Hans-Joachim, Dominik Loibner, and Guohui Jiang. 2026. “Ranke: A Family of History Large Language Models.” Technical report, University of Zurich and University of Cologne, 21 December 2026. https://github.com/history-llms/ranke
 
 ```bibtex
 @techreport{voth2026ranke,
-  author      = {Voth, Hans-Joachim and Jiang, Guohui},
+  author      = {Voth, Hans-Joachim and Loibner, Dominik and Jiang, Guohui},
   title       = {{Ranke: A Family of History Large Language Models}},
   institution = {University of Zurich and University of Cologne},
   type        = {Technical report},
