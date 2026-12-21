@@ -271,13 +271,13 @@ All Ranke models use the Qwen3 architecture with four billion parameters and are
 
 ### Model quality: v1 and v2 compared
 
-We scored all six released base models on the same four sets of texts. **Perplexity** measures how surprised a model is by each word-piece of a text; lower is better. v1 and v2 use the same tokenizer, so their perplexities can be compared directly.
+We scored all six released base models on the same four sets of texts. Figure 4 shows the two sets of running text; the table below also gives the two sets of headlines. **Perplexity** measures how surprised a model is by each word-piece of a text; lower is better. v1 and v2 use the same tokenizer, so their perplexities can be compared directly.
 
 <p align="center">
-  <img src="assets/ranke-v1-v2-perplexity.png" alt="Bar charts of perplexity per word-piece for v1 and v2 at each cutoff. On modern Wikipedia, v1 scores 38 to 50 and v2 scores 68 to 71. On 1900-1913 newspaper text, v2 is lower at the 1900 and 1913 cutoffs" width="100%">
+  <img src="assets/ranke-v1-v2-perplexity.png" alt="Two bar charts of perplexity per word-piece for v1 and v2 at each cutoff. On 1900-1913 newspaper text, v2 is lower at the 1900 and 1913 cutoffs. On modern Wikipedia, v1 scores 38 to 50 and v2 scores 68 to 71" width="75%">
 </p>
 
-**Figure 4. Perplexity per word-piece of the released base models, v1 and v2.** Error bars are 95% ranges from 2,000 resamples of the texts. Text sets: (1) all 1,176 front-page headlines from 1900–1913 in seven newspapers, lower-cased; (2) 1,000 headlines from 1914–1929; (3) 200 pieces of OCR newspaper text from 1900–1913 that were held out from v2's training; (4) 200 pieces of the WikiText-103 test set (modern Wikipedia). A model is scored only on headlines from before its cutoff.
+**Figure 4. Perplexity per word-piece of the released base models, v1 and v2.** Error bars are 95% ranges from 2,000 resamples of the texts. Text sets: (left) 200 pieces of OCR newspaper text from 1900–1913 that were held out from v2's training; (right) 200 pieces of the WikiText-103 test set (modern Wikipedia).
 
 | Text set | 1900 v1 | 1900 v2 | 1913 v1 | 1913 v2 | 1929 v1 | 1929 v2 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -285,6 +285,8 @@ We scored all six released base models on the same four sets of texts. **Perplex
 | Headlines 1914–1929 | – | – | – | – | 276 | 240 |
 | Newspaper text 1900–1913 | 27.7 | 23.7 | 18.0 | 14.4 | 19.5 | 20.6 |
 | Modern Wikipedia | 49.6 | 70.8 | 40.5 | 68.2 | 38.3 | 71.4 |
+
+Headline sets: all 1,176 front-page headlines from 1900–1913 in seven newspapers, lower-cased, and 1,000 headlines from 1914–1929. A model is scored only on headlines from before its cutoff (– in the table).
 
 - **Modern text.** v1 predicts modern Wikipedia much better than v2 at every cutoff. A model that has never read modern text should find it hard to predict. v1's advantage fits the post-cutoff text that we found in its training data.
 - **Period text.** On the held-out 1900–1913 newspaper text, v2 is better at the 1900 and 1913 cutoffs. At 1929 the two versions are close.
